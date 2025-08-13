@@ -3,7 +3,7 @@
   "version": "v1.0.0",
   
   "description": "Complete API reference for our REST API service",
-  "baseUrl": "https://api.example.com/v1",
+  "baseUrl": "https://uat-backend.tizaraa.shop/api/v1",
   "categories": [
     {
       "id": "user-management",
@@ -141,185 +141,106 @@
       ]
     },
     {
-      "id": "product-catalog",
-      "name": "Product Catalog",
-      "description": "APIs for managing products and inventory",
+      "id":"project-management",
+      "name": "Project Management",
+      "description": "APIs for managing projects and tasks",
       "endpoints": [
         {
-          "id": "get-products",
-          "method": "GET",
-          "path": "/products",
-          "summary": "Get all products",
-          "description": "Retrieve a list of all products with filtering and sorting options.",
-          "parameters": [
-            {
-              "name": "category",
-              "type": "string",
-              "required": false,
-              "description": "Filter products by category"
-            },
-            {
-              "name": "sort",
-              "type": "string",
-              "required": false,
-              "description": "Sort by: name, price, created_at (default: created_at)"
-            },
-            {
-              "name": "order",
-              "type": "string",
-              "required": false,
-              "description": "Sort order: asc, desc (default: desc)"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successfully retrieved products",
-              "example": {
-                "data": [
-                  {
-                    "id": 1,
-                    "name": "Wireless Headphones",
-                    "price": 99.99,
-                    "category": "Electronics",
-                    "in_stock": true,
-                    "created_at": "2024-01-15T10:30:00Z"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        {
-          "id": "create-product",
+          "id": "create-project",
           "method": "POST",
-          "path": "/products",
-          "summary": "Create a new product",
-          "description": "Add a new product to the catalog.",
+          "path": "/projects",
+          "summary": "Create a new project",
+          "description": "Create a new project with all required information including client, modules, project timelines, and facilities.",
           "requestBody": {
             "required": true,
             "contentType": "application/json",
             "schema": {
-              "name": "string (required)",
-              "price": "number (required)",
-              "category": "string (required)",
-              "description": "string (optional)"
+              "pj_code":"M238970188",
+              "project_name":"UDA Gregory Park",
+              "location":"Nuwara Eliya",
+              "project_location_id":501,
+              "location_map":"https://maps.app.goo.gl/jG4HGRX3BcutXeWFA",
+              "client":8803,
+              "johkasouModel_id":32,
+              "project_status":"6 months wise",
+              "project_status_id":35,
+              "maintenance_status":"Unit Removed",
+              "maintenance_status_id":28,
+              "contracted_date":"2025-08-13",
+              "expire_date":"",
+              "pic":84,
+              "installation_start_time":"",
+              "installation_end_time":"",
+              "project_type":"Private",
+              "project_type_id":2,
+              "project_facilities":"Residential",
+              "project_facilitie_id":1,
+              "remarks":"UDA park project",
+             
+              "bdm_name":"Sales Person",
+              "bdm_name_id":13,
+              "branch_id":534
             },
             "example": {
-              "name": "Bluetooth Speaker",
-              "price": 79.99,
-              "category": "Electronics",
-              "description": "High-quality portable speaker"
-            }
-          },
-          "responses": {
-            "201": {
-              "description": "Product created successfully",
-              "example": {
-                "id": 2,
-                "name": "Bluetooth Speaker",
-                "price": 79.99,
-                "category": "Electronics",
-                "description": "High-quality portable speaker",
-                "in_stock": true,
-                "created_at": "2024-01-15T11:45:00Z"
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "order-management",
-      "name": "Order Management",
-      "description": "APIs for processing and managing customer orders",
-      "endpoints": [
-        {
-          "id": "get-orders",
-          "method": "GET",
-          "path": "/orders",
-          "summary": "Get all orders",
-          "description": "Retrieve a list of all orders with optional filtering by status.",
-          "parameters": [
-            {
-              "name": "status",
-              "type": "string",
-              "required": false,
-              "description": "Filter by order status: pending, processing, shipped, delivered"
-            },
-            {
-              "name": "user_id",
-              "type": "integer",
-              "required": false,
-              "description": "Filter orders by user ID"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successfully retrieved orders",
-              "example": {
-                "data": [
-                  {
-                    "id": 1,
-                    "user_id": 1,
-                    "status": "processing",
-                    "total": 179.98,
-                    "items": [
-                      {
-                        "product_id": 1,
-                        "quantity": 2,
-                        "price": 99.99
-                      }
-                    ],
-                    "created_at": "2024-01-15T10:30:00Z"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        {
-          "id": "create-order",
-          "method": "POST",
-          "path": "/orders",
-          "summary": "Create a new order",
-          "description": "Process a new customer order.",
-          "requestBody": {
-            "required": true,
-            "contentType": "application/json",
-            "schema": {
-              "user_id": "integer (required)",
-              "items": "array (required)",
-              "shipping_address": "object (required)"
-            },
-            "example": {
-              "user_id": 1,
-              "items": [
+              "pj_code":"M238970188",
+              "project_name":"UDA Gregory Park",
+              "location":"Nuwara Eliya",
+              "project_location_id":501,
+              "location_map":"https://maps.app.goo.gl/jG4HGRX3BcutXeWFA",
+              "client":8803,
+              "johkasouModel_id":32,
+              "project_status":"6 months wise",
+              "project_status_id":35,
+              "maintenance_status":"Unit Removed",
+              "maintenance_status_id":28,
+              "contracted_date":"2025-08-13",
+              "expire_date":"",
+              "pic":84,
+              "installation_start_time":"",
+              "installation_end_time":"",
+              "project_type":"Private",
+              "project_type_id":2,
+              "project_facilities":"Residential",
+              "project_facilitie_id":1,
+              "remarks":"UDA park project",
+              "modules":[
                 {
-                  "product_id": 1,
-                  "quantity": 2
+                  "module":"BAE-100",
+                  "sl_number":"AF-01",
+                  "commissionary_date":"2025-08-13",
+                  "remark":"Installed in main unit"
+                },
+                {
+                  "module":"BAE-100",
+                  "sl_number":"AF-02",
+                  "commissionary_date":"2025-08-14",
+                  "remark":"Backup pump"
                 }
               ],
-              "shipping_address": {
-                "street": "123 Main St",
-                "city": "San Francisco",
-                "state": "CA",
-                "zip": "94105"
-              }
+              "bdm_name":"Sales Person",
+              "bdm_name_id":13,
+              "branch_id":534
             }
           },
           "responses": {
             "201": {
-              "description": "Order created successfully",
-              "example": {
-                "id": 2,
-                "user_id": 1,
-                "status": "pending",
-                "total": 199.98,
-                "created_at": "2024-01-15T11:45:00Z"
+              "description":"Project created successfully",
+              "example":{
+                "id":102,
+                "pj_code":"M238970188",
+                "project_name":"UDA Gregory Park",
+                "created_at":"2025-08-13T10:00:00Z"
+              }
+            },
+            "400": {
+              "description":"Validation error",
+              "example":{
+                "error":"Project code already exists"
               }
             }
           }
         }
+
       ]
     }
   ],
