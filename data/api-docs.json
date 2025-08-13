@@ -1,0 +1,331 @@
+{
+  "title": "STP Maintenance",
+  "version": "v1.0.0",
+  
+  "description": "Complete API reference for our REST API service",
+  "baseUrl": "https://api.example.com/v1",
+  "categories": [
+    {
+      "id": "user-management",
+      "name": "User Management",
+      "description": "APIs for managing user accounts and profiles",
+      "endpoints": [
+        {
+          "id": "get-users",
+          "method": "GET",
+          "path": "/users",
+          "summary": "Get all users",
+          "description": "Retrieve a list of all users in the system with optional pagination and filtering.",
+          "parameters": [
+            {
+              "name": "page",
+              "type": "integer",
+              "required": false,
+              "description": "Page number for pagination (default: 1)"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "description": "Number of items per page (default: 10, max: 100)"
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "required": false,
+              "description": "Search term to filter users by name or email"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successfully retrieved users",
+              "example": {
+                "data": [
+                  {
+                    "id": 1,
+                    "name": "John Doe",
+                    "email": "john@example.com",
+                    "created_at": "2024-01-15T10:30:00Z"
+                  }
+                ],
+                "pagination": {
+                  "page": 1,
+                  "limit": 10,
+                  "total": 25,
+                  "pages": 3
+                }
+              }
+            },
+            "400": {
+              "description": "Bad request - invalid parameters",
+              "example": {
+                "error": "Invalid page parameter"
+              }
+            }
+          }
+        },
+        {
+          "id": "create-user",
+          "method": "POST",
+          "path": "/users",
+          "summary": "Create a new user",
+          "description": "Create a new user account with the provided information.",
+          "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+              "name": "string (required)",
+              "email": "string (required)",
+              "password": "string (required, min 8 characters)"
+            },
+            "example": {
+              "name": "Jane Smith",
+              "email": "jane@example.com",
+              "password": "securepassword123"
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "User created successfully",
+              "example": {
+                "id": 2,
+                "name": "Jane Smith",
+                "email": "jane@example.com",
+                "created_at": "2024-01-15T11:45:00Z"
+              }
+            },
+            "400": {
+              "description": "Validation error",
+              "example": {
+                "error": "Email already exists"
+              }
+            }
+          }
+        },
+        {
+          "id": "get-user",
+          "method": "GET",
+          "path": "/users/{id}",
+          "summary": "Get user by ID",
+          "description": "Retrieve detailed information about a specific user.",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "integer",
+              "required": true,
+              "description": "Unique identifier of the user"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "User found",
+              "example": {
+                "id": 1,
+                "name": "John Doe",
+                "email": "john@example.com",
+                "profile": {
+                  "bio": "Software developer",
+                  "location": "San Francisco, CA"
+                },
+                "created_at": "2024-01-15T10:30:00Z"
+              }
+            },
+            "404": {
+              "description": "User not found",
+              "example": {
+                "error": "User with ID 999 not found"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "product-catalog",
+      "name": "Product Catalog",
+      "description": "APIs for managing products and inventory",
+      "endpoints": [
+        {
+          "id": "get-products",
+          "method": "GET",
+          "path": "/products",
+          "summary": "Get all products",
+          "description": "Retrieve a list of all products with filtering and sorting options.",
+          "parameters": [
+            {
+              "name": "category",
+              "type": "string",
+              "required": false,
+              "description": "Filter products by category"
+            },
+            {
+              "name": "sort",
+              "type": "string",
+              "required": false,
+              "description": "Sort by: name, price, created_at (default: created_at)"
+            },
+            {
+              "name": "order",
+              "type": "string",
+              "required": false,
+              "description": "Sort order: asc, desc (default: desc)"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successfully retrieved products",
+              "example": {
+                "data": [
+                  {
+                    "id": 1,
+                    "name": "Wireless Headphones",
+                    "price": 99.99,
+                    "category": "Electronics",
+                    "in_stock": true,
+                    "created_at": "2024-01-15T10:30:00Z"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "create-product",
+          "method": "POST",
+          "path": "/products",
+          "summary": "Create a new product",
+          "description": "Add a new product to the catalog.",
+          "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+              "name": "string (required)",
+              "price": "number (required)",
+              "category": "string (required)",
+              "description": "string (optional)"
+            },
+            "example": {
+              "name": "Bluetooth Speaker",
+              "price": 79.99,
+              "category": "Electronics",
+              "description": "High-quality portable speaker"
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Product created successfully",
+              "example": {
+                "id": 2,
+                "name": "Bluetooth Speaker",
+                "price": 79.99,
+                "category": "Electronics",
+                "description": "High-quality portable speaker",
+                "in_stock": true,
+                "created_at": "2024-01-15T11:45:00Z"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "order-management",
+      "name": "Order Management",
+      "description": "APIs for processing and managing customer orders",
+      "endpoints": [
+        {
+          "id": "get-orders",
+          "method": "GET",
+          "path": "/orders",
+          "summary": "Get all orders",
+          "description": "Retrieve a list of all orders with optional filtering by status.",
+          "parameters": [
+            {
+              "name": "status",
+              "type": "string",
+              "required": false,
+              "description": "Filter by order status: pending, processing, shipped, delivered"
+            },
+            {
+              "name": "user_id",
+              "type": "integer",
+              "required": false,
+              "description": "Filter orders by user ID"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successfully retrieved orders",
+              "example": {
+                "data": [
+                  {
+                    "id": 1,
+                    "user_id": 1,
+                    "status": "processing",
+                    "total": 179.98,
+                    "items": [
+                      {
+                        "product_id": 1,
+                        "quantity": 2,
+                        "price": 99.99
+                      }
+                    ],
+                    "created_at": "2024-01-15T10:30:00Z"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "create-order",
+          "method": "POST",
+          "path": "/orders",
+          "summary": "Create a new order",
+          "description": "Process a new customer order.",
+          "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+              "user_id": "integer (required)",
+              "items": "array (required)",
+              "shipping_address": "object (required)"
+            },
+            "example": {
+              "user_id": 1,
+              "items": [
+                {
+                  "product_id": 1,
+                  "quantity": 2
+                }
+              ],
+              "shipping_address": {
+                "street": "123 Main St",
+                "city": "San Francisco",
+                "state": "CA",
+                "zip": "94105"
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Order created successfully",
+              "example": {
+                "id": 2,
+                "user_id": 1,
+                "status": "pending",
+                "total": 199.98,
+                "created_at": "2024-01-15T11:45:00Z"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "authentication": {
+    "type": "Bearer Token",
+    "description": "Include your API key in the Authorization header",
+    "example": "Authorization: Bearer your-api-key-here"
+  }
+}
